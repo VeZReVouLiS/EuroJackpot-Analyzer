@@ -157,7 +157,7 @@ export async function createApi() {
         const r = await fetch(url, { cache: "no-cache" });
         if (!r.ok) continue;
         const j = await r.json();
-        if (j && Number(j.jackpot) > 0 && j.draw_time) { found = { jackpot: Number(j.jackpot), draw_time: j.draw_time, draw_id: j.draw_id || null }; break; }
+        if (j && Number(j.jackpot) > 0 && j.draw_time) { found = { jackpot: Number(j.jackpot), draw_time: j.draw_time, draw_id: j.draw_id || null, last_date: j.last_date || null, last_jackpot: Number(j.last_jackpot) || null }; break; }
       } catch (e) { /* offline: keep the last value */ }
     }
     nextCache = [Date.now(), found];

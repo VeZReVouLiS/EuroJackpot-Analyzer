@@ -202,6 +202,8 @@
   "next.m": "λεπτά",
   "next.s": "δευτερόλεπτα",
   "next.jackpot": "Τζάκποτ",
+  "stats.jackpot_last": "Jackpot κλήρωσης",
+  "stats.jackpot_next": "Επόμενο ποσό κλήρωσης",
   "detail.class": "Κατηγορία",
   "detail.match": "Επιτυχίες",
   "detail.winners": "Νικητές",

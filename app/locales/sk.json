@@ -202,6 +202,8 @@
   "next.m": "minút",
   "next.s": "sekúnd",
   "next.jackpot": "Jackpot",
+  "stats.jackpot_last": "Jackpot tohto žrebovania",
+  "stats.jackpot_next": "Jackpot nasledujúceho žrebovania",
   "detail.class": "Poradie",
   "detail.match": "Zhoda",
   "detail.winners": "Výhercovia",

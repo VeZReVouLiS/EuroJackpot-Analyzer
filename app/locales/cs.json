@@ -202,6 +202,8 @@
   "next.m": "minut",
   "next.s": "sekund",
   "next.jackpot": "Jackpot",
+  "stats.jackpot_last": "Jackpot tohoto losování",
+  "stats.jackpot_next": "Jackpot příštího losování",
   "detail.class": "Pořadí",
   "detail.match": "Shoda",
   "detail.winners": "Výherci",

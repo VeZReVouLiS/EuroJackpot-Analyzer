@@ -202,6 +202,8 @@
   "next.m": "minuten",
   "next.s": "seconden",
   "next.jackpot": "Jackpot",
+  "stats.jackpot_last": "Jackpot van deze trekking",
+  "stats.jackpot_next": "Jackpot van de volgende trekking",
   "detail.class": "Prijsklasse",
   "detail.match": "Goed",
   "detail.winners": "Winnaars",

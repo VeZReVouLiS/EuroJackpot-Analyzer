@@ -202,6 +202,8 @@
   "next.m": "minūtes",
   "next.s": "sekundes",
   "next.jackpot": "Džekpots",
+  "stats.jackpot_last": "Šīs izlozes džekpots",
+  "stats.jackpot_next": "Nākamās izlozes džekpots",
   "detail.class": "Kategorija",
   "detail.match": "Atbilstība",
   "detail.winners": "Laimētāji",

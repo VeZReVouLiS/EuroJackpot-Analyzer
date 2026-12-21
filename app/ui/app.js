@@ -182,6 +182,16 @@ function jackpotLine() {
 async function loadJackpot() {
   try { S.jackpot = await call("get_next_jackpot"); } catch (e) { S.jackpot = null; }
   const el = $("#jp-line"); if (el) el.innerHTML = jackpotLine();
+  const hero = $("#hero-jp"); if (hero) hero.innerHTML = heroJackpots();
+}
+/* statistics: the jackpot of the latest draw (only when it is the draw shown there) and the amount of the next one */
+function heroJackpots() {
+  const j = S.jackpot, last = S.stats && S.stats.last_draw;
+  if (!j) return "";
+  const rows = [];
+  if (j.last_jackpot > 0 && last && j.last_date === last.date) rows.push(`<span>${tr("stats.jackpot_last")}</span><b>${euro0(j.last_jackpot)}</b>`);
+  if (j.jackpot > 0 && new Date(j.draw_time).getTime() > Date.now()) rows.push(`<span>${tr("stats.jackpot_next")}</span><b>${euro0(j.jackpot)}</b>`);
+  return rows.map(r => `<div class="hero-jp-row">💰 ${r}</div>`).join("");
 }
 function nextDrawBox() {
   const c = country(); if (!c) return "";
@@ -381,7 +391,7 @@ async function renderStats() {
   const last = st.last_draw;
   view.innerHTML = `
     <div class="hero card" id="hero" style="cursor:pointer" title="${tr("detail.title")}">
-      <div><div class="date">${tr("stats.lastdraw")} · ${fmtDate(last.date)} · 🔍</div>${balls(last, "lg")}</div>
+      <div><div class="date">${tr("stats.lastdraw")} · ${fmtDate(last.date)} · 🔍</div>${balls(last, "lg")}<div id="hero-jp" class="hero-jp">${heroJackpots()}</div></div>
       <div class="muted">${tr("stats.analysed", { n: st.n_draws })}<br>${fmtDate(st.first_date)} → ${fmtDate(st.last_date)}</div>
     </div>
     <div class="toolbar"><span class="strong">${tr("stats.period")}:</span>
@@ -408,6 +418,7 @@ async function renderStats() {
         `<div class="pair">${p.pair.map(n => ball(n, "sm")).join("")}<span class="cnt">${p.count}×</span></div>`).join("")}</div></div>
     </div>`;
   $("#hero", view).onclick = () => openDraw(last.date);
+  loadJackpot();
   $$("[data-period]", view).forEach(b => b.onclick = async () => { await setSetting("period", b.dataset.period); renderStats(); });
   $$("[data-kind]", view).forEach(b => b.onclick = () => { S.freqKind = b.dataset.kind; renderStats(); });
   drawCharts(st);

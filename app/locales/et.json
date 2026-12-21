@@ -202,6 +202,8 @@
   "next.m": "minutit",
   "next.s": "sekundit",
   "next.jackpot": "Jackpot",
+  "stats.jackpot_last": "Selle loosimise jackpot",
+  "stats.jackpot_next": "Järgmise loosimise jackpot",
   "detail.class": "Klass",
   "detail.match": "Tabamused",
   "detail.winners": "Võitjad",

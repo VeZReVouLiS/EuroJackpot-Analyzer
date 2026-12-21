@@ -202,6 +202,8 @@
   "next.m": "minutos",
   "next.s": "segundos",
   "next.jackpot": "Bote",
+  "stats.jackpot_last": "Bote de este sorteo",
+  "stats.jackpot_next": "Bote del próximo sorteo",
   "detail.class": "Categoría",
   "detail.match": "Aciertos",
   "detail.winners": "Acertantes",

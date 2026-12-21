@@ -90,6 +90,9 @@ ACTIVE = {"drawId": 292, "drawTime": 1797964200000, "status": "active", "prizeCa
 def test_allwyn_next_draw_jackpot():
     n = allwyn.parse_next(ACTIVE)
     assert n == {"draw_id": 292, "draw_time": "2026-12-22T18:30:00+00:00", "jackpot": 56000000.0}
+    last = {"drawTime": 1797618600000, "prizeCategories": [{"id": 1, "jackpot": 46000000.0}]}
+    both = allwyn.parse_next(ACTIVE, last)
+    assert both["last_date"] == "2026-12-18" and both["last_jackpot"] == 46000000.0 and both["jackpot"] == 56000000.0
     assert allwyn.parse_next(None) is None and allwyn.parse_next({}) is None
     assert allwyn.parse_next({"drawTime": 1, "prizeCategories": [{"id": 1, "jackpot": 0}]}) is None      # no jackpot given
 

@@ -202,6 +202,8 @@
   "next.m": "minutes",
   "next.s": "seconds",
   "next.jackpot": "Jackpot",
+  "stats.jackpot_last": "Jackpot of this draw",
+  "stats.jackpot_next": "Next draw jackpot",
   "detail.class": "Class",
   "detail.match": "Match",
   "detail.winners": "Winners",

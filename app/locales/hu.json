@@ -202,6 +202,8 @@
   "next.m": "perc",
   "next.s": "másodperc",
   "next.jackpot": "Jackpot",
+  "stats.jackpot_last": "A húzás jackpotja",
+  "stats.jackpot_next": "A következő húzás jackpotja",
   "detail.class": "Osztály",
   "detail.match": "Találat",
   "detail.winners": "Nyertesek",

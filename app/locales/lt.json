@@ -202,6 +202,8 @@
   "next.m": "minutės",
   "next.s": "sekundės",
   "next.jackpot": "Džekpotas",
+  "stats.jackpot_last": "Šio traukimo džekpotas",
+  "stats.jackpot_next": "Kito traukimo džekpotas",
   "detail.class": "Kategorija",
   "detail.match": "Atitikimas",
   "detail.winners": "Laimėtojai",

@@ -202,6 +202,8 @@
   "next.m": "minut",
   "next.s": "sekund",
   "next.jackpot": "Kumulacja",
+  "stats.jackpot_last": "Kumulacja tego losowania",
+  "stats.jackpot_next": "Kumulacja następnego losowania",
   "detail.class": "Stopień",
   "detail.match": "Trafienia",
   "detail.winners": "Zwycięzcy",

@@ -202,6 +202,8 @@
   "next.m": "minuta",
   "next.s": "sekundi",
   "next.jackpot": "Jackpot",
+  "stats.jackpot_last": "Jackpot ovog izvlačenja",
+  "stats.jackpot_next": "Jackpot sljedećeg izvlačenja",
   "detail.class": "Razred",
   "detail.match": "Pogoci",
   "detail.winners": "Dobitnici",

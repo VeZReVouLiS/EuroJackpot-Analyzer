@@ -202,6 +202,8 @@
   "next.m": "minuter",
   "next.s": "sekunder",
   "next.jackpot": "Jackpot",
+  "stats.jackpot_last": "Jackpot i denna dragning",
+  "stats.jackpot_next": "Jackpot i nästa dragning",
   "detail.class": "Vinstklass",
   "detail.match": "Rätt",
   "detail.winners": "Vinnare",

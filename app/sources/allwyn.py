@@ -101,20 +101,28 @@ def merge_details(official: dict | None, allwyn: dict | None) -> dict | None:
     return out
 
 
-def parse_next(active: dict | None) -> dict | None:
-    """The upcoming draw of the "active" part of the API: {"draw_id", "draw_time" (UTC ISO), "jackpot" (EUR, 5+2 class)}."""
-    if not active or "drawTime" not in active:
-        return None
-    jackpot = None
-    for p in active.get("prizeCategories") or []:
+def _jackpot(draw: dict | None) -> float | None:
+    for p in (draw or {}).get("prizeCategories") or []:
         if p.get("id") == 1:
-            jackpot = float(p.get("jackpot") or 0) or None
-    if not jackpot:
+            return float(p.get("jackpot") or 0) or None
+    return None
+
+
+def parse_next(active: dict | None, last: dict | None = None) -> dict | None:
+    """The upcoming draw of the "active" part of the API: {"draw_id", "draw_time" (UTC ISO), "jackpot" (EUR, 5+2 class)}.
+    With the "last" draw also {"last_date", "last_jackpot"}: the jackpot that was at stake in the latest draw."""
+    jackpot = _jackpot(active)
+    if not active or "drawTime" not in active or not jackpot:
         return None
     when = datetime.fromtimestamp(active["drawTime"] / 1000, tz=timezone.utc)
-    return {"draw_id": active.get("drawId"), "draw_time": when.isoformat(timespec="seconds"), "jackpot": jackpot}
+    out = {"draw_id": active.get("drawId"), "draw_time": when.isoformat(timespec="seconds"), "jackpot": jackpot}
+    lj = _jackpot(last)
+    if lj and last.get("drawTime"):
+        out["last_date"] = (datetime.fromtimestamp(last["drawTime"] / 1000, tz=timezone.utc) + timedelta(hours=3)).date().isoformat()
+        out["last_jackpot"] = lj
+    return out
 
 
 def next_draw() -> dict | None:
     res = _get("last-result-and-active")
-    return parse_next(res.get("active")) if res else None
+    return parse_next(res.get("active"), res.get("last")) if res else None
