@@ -83,13 +83,13 @@ def test_db_roundtrip(tmp_path):
     db.close()
 
 
-ACTIVE = {"drawId": 292, "drawTime": 1797964200000, "status": "active", "prizeCategories": [
+ACTIVE = {"drawId": 292, "drawTime": 1797964200000, "drawBreak": 1800000, "status": "active", "prizeCategories": [
     {"id": 1, "jackpot": 56000000.0}, {"id": 2, "jackpot": 0.0}]}
 
 
 def test_allwyn_next_draw_jackpot():
     n = allwyn.parse_next(ACTIVE)
-    assert n == {"draw_id": 292, "draw_time": "2026-12-22T18:30:00+00:00", "jackpot": 56000000.0}
+    assert n == {"draw_id": 292, "draw_time": "2026-12-22T19:00:00+00:00", "jackpot": 56000000.0}
     last = {"drawTime": 1797618600000, "prizeCategories": [{"id": 1, "jackpot": 46000000.0}]}
     both = allwyn.parse_next(ACTIVE, last)
     assert both["last_date"] == "2026-12-18" and both["last_jackpot"] == 46000000.0 and both["jackpot"] == 56000000.0

@@ -161,14 +161,19 @@ function zonedInstant(y, m, d, hh, mm, tz) {
   ms = wall - tzOffset(ms, tz);
   return ms;
 }
-function nextDraw(c) {           // Friday, plus Tuesday since 2022-03-29; draw time and zone are the country's
-  const tz = c.tz || "Europe/Athens", [hh, mm] = (c.draw || "21:00").split(":").map(Number), now = Date.now();
+const DRAW_ZONE = "Europe/Helsinki";      // the draw is held at 21:00 Helsinki time (the same clock as Greece); everybody sees it in the time zone of the chosen country
+function nextDraw(c) {           // Friday, plus Tuesday since 2022-03-29
+  const tz = c.tz || "Europe/Athens", now = Date.now();
   const base = new Date(); base.setUTCDate(base.getUTCDate() - 1);
   for (let i = 0; i < 14; i++) {
     const dt = new Date(base.getTime() + i * 864e5), y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate(), wd = dt.getUTCDay();
     if (!(wd === 5 || (wd === 2 && Date.UTC(y, m - 1, d) >= Date.UTC(2022, 2, 29)))) continue;
-    const at = zonedInstant(y, m, d, hh, mm, tz);
-    if (at > now) return { at, iso: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`, time: c.draw || "21:00" };
+    const at = zonedInstant(y, m, d, 21, 0, DRAW_ZONE);
+    if (at > now) {
+      const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(at)).map(x => [x.type, x.value]));
+      return { at, iso: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
+    }
   }
   return null;
 }

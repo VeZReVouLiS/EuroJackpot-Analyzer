@@ -114,7 +114,8 @@ def parse_next(active: dict | None, last: dict | None = None) -> dict | None:
     jackpot = _jackpot(active)
     if not active or "drawTime" not in active or not jackpot:
         return None
-    when = datetime.fromtimestamp(active["drawTime"] / 1000, tz=timezone.utc)
+    # the API time is when sales close; the draw itself follows "drawBreak" later (21:00 Helsinki = 19:00 UTC in winter)
+    when = datetime.fromtimestamp((active["drawTime"] + (active.get("drawBreak") or 0)) / 1000, tz=timezone.utc)
     out = {"draw_id": active.get("drawId"), "draw_time": when.isoformat(timespec="seconds"), "jackpot": jackpot}
     lj = _jackpot(last)
     if lj and last.get("drawTime"):

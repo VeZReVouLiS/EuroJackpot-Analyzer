@@ -168,7 +168,8 @@
         "en": "Croatia",
         "de": "Kroatien"
       },
-      "local_lang": "hr"
+      "local_lang": "hr",
+      "tz": "Europe/Zagreb"
     },
     {
       "code": "CZ",
@@ -182,7 +183,8 @@
         "en": "Czechia",
         "de": "Tschechien"
       },
-      "local_lang": "cs"
+      "local_lang": "cs",
+      "tz": "Europe/Prague"
     },
     {
       "code": "DK",
@@ -196,7 +198,8 @@
         "en": "Denmark",
         "de": "Dänemark"
       },
-      "local_lang": "da"
+      "local_lang": "da",
+      "tz": "Europe/Copenhagen"
     },
     {
       "code": "EE",
@@ -210,7 +213,8 @@
         "en": "Estonia",
         "de": "Estland"
       },
-      "local_lang": "et"
+      "local_lang": "et",
+      "tz": "Europe/Tallinn"
     },
     {
       "code": "FI",
@@ -224,7 +228,8 @@
         "en": "Finland",
         "de": "Finnland"
       },
-      "local_lang": "fi"
+      "local_lang": "fi",
+      "tz": "Europe/Helsinki"
     },
     {
       "code": "HU",
@@ -238,7 +243,8 @@
         "en": "Hungary",
         "de": "Ungarn"
       },
-      "local_lang": "hu"
+      "local_lang": "hu",
+      "tz": "Europe/Budapest"
     },
     {
       "code": "IS",
@@ -252,7 +258,8 @@
         "en": "Iceland",
         "de": "Island"
       },
-      "local_lang": "is"
+      "local_lang": "is",
+      "tz": "Atlantic/Reykjavik"
     },
     {
       "code": "IT",
@@ -266,7 +273,8 @@
         "en": "Italy",
         "de": "Italien"
       },
-      "local_lang": "it"
+      "local_lang": "it",
+      "tz": "Europe/Rome"
     },
     {
       "code": "LV",
@@ -280,7 +288,8 @@
         "en": "Latvia",
         "de": "Lettland"
       },
-      "local_lang": "lv"
+      "local_lang": "lv",
+      "tz": "Europe/Riga"
     },
     {
       "code": "LT",
@@ -294,7 +303,8 @@
         "en": "Lithuania",
         "de": "Litauen"
       },
-      "local_lang": "lt"
+      "local_lang": "lt",
+      "tz": "Europe/Vilnius"
     },
     {
       "code": "NL",
@@ -308,7 +318,8 @@
         "en": "Netherlands",
         "de": "Niederlande"
       },
-      "local_lang": "nl"
+      "local_lang": "nl",
+      "tz": "Europe/Amsterdam"
     },
     {
       "code": "NO",
@@ -322,7 +333,8 @@
         "en": "Norway",
         "de": "Norwegen"
       },
-      "local_lang": "nb"
+      "local_lang": "nb",
+      "tz": "Europe/Oslo"
     },
     {
       "code": "PL",
@@ -336,7 +348,8 @@
         "en": "Poland",
         "de": "Polen"
       },
-      "local_lang": "pl"
+      "local_lang": "pl",
+      "tz": "Europe/Warsaw"
     },
     {
       "code": "SK",
@@ -350,7 +363,8 @@
         "en": "Slovakia",
         "de": "Slowakei"
       },
-      "local_lang": "sk"
+      "local_lang": "sk",
+      "tz": "Europe/Bratislava"
     },
     {
       "code": "SI",
@@ -364,7 +378,8 @@
         "en": "Slovenia",
         "de": "Slowenien"
       },
-      "local_lang": "sl"
+      "local_lang": "sl",
+      "tz": "Europe/Ljubljana"
     },
     {
       "code": "ES",
@@ -378,7 +393,8 @@
         "en": "Spain",
         "de": "Spanien"
       },
-      "local_lang": "es"
+      "local_lang": "es",
+      "tz": "Europe/Madrid"
     },
     {
       "code": "SE",
@@ -392,7 +408,8 @@
         "en": "Sweden",
         "de": "Schweden"
       },
-      "local_lang": "sv"
+      "local_lang": "sv",
+      "tz": "Europe/Stockholm"
     }
   ],
   "german_states": {
