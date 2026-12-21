@@ -172,13 +172,25 @@ function nextDraw(c) {           // Friday, plus Tuesday since 2022-03-29; draw 
   }
   return null;
 }
+/* the jackpot of the next draw (from Allwyn / the published next.json); hidden when unknown or when the draw time has passed */
+const euro0 = n => n.toLocaleString(loc(), { maximumFractionDigits: 0 }) + " €";
+function jackpotLine() {
+  const j = S.jackpot;
+  if (!j || !(j.jackpot > 0) || new Date(j.draw_time).getTime() < Date.now()) return "";
+  return `<span class="jp-label">💰 ${tr("next.jackpot")}</span><b class="jp-amount">${euro0(j.jackpot)}</b>`;
+}
+async function loadJackpot() {
+  try { S.jackpot = await call("get_next_jackpot"); } catch (e) { S.jackpot = null; }
+  const el = $("#jp-line"); if (el) el.innerHTML = jackpotLine();
+}
 function nextDrawBox() {
   const c = country(); if (!c) return "";
   const n = nextDraw(c); if (!n) return "";
   S.nextAt = n.at;
   const cell = u => `<div class="cd-cell"><b id="cd-${u}">00</b><span>${tr("next." + u)}</span></div>`;
   return `<div class="card next-box"><div class="next-title">⏱ ${tr("next.title")} <b>${fmtDate(n.iso)} - ${n.time}</b></div>
-    <div class="countdown">${cell("d")}<i>:</i>${cell("h")}<i>:</i>${cell("m")}<i>:</i>${cell("s")}</div></div>`;
+    <div class="countdown">${cell("d")}<i>:</i>${cell("h")}<i>:</i>${cell("m")}<i>:</i>${cell("s")}</div>
+    <div id="jp-line" class="jackpot-line">${jackpotLine()}</div></div>`;
 }
 function tickCountdown() {
   if (!$("#cd-d")) { clearInterval(S.cd); S.cd = null; return; }
@@ -677,7 +689,7 @@ async function renderHistory() {
     <thead><tr><th>${tr("history.date")}</th><th>${tr("history.numbers")}</th><th>${tr("history.source")}</th></tr></thead>
     <tbody>${rows.map(d => `<tr class="click" data-draw="${d.date}"><td class="strong">${fmtDate(d.date)}</td><td>${balls(d, "sm")}</td><td class="muted small">${esc(d.source)}</td></tr>`).join("")}</tbody></table></div>`;
   $$("[data-draw]", view).forEach(r => r.onclick = () => openDraw(r.dataset.draw));
-  if ($("#cd-d")) startCountdown();
+  if ($("#cd-d")) { startCountdown(); loadJackpot(); }
 }
 
 /* ---------- settings ---------- */

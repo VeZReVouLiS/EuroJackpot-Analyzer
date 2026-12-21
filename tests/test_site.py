@@ -25,3 +25,13 @@ def test_web_scripts_import_only_what_exists(tmp_path):
     for js in (out / "web").glob("*.js"):
         for rel in re.findall(r'from "(\./[^"]+)"', js.read_text(encoding="utf-8")):
             assert (js.parent / rel).exists(), f"{js.name} imports {rel}"
+
+
+def test_site_publishes_the_next_jackpot_when_given(tmp_path):
+    nxt = tmp_path / "next.json"
+    nxt.write_text('{"jackpot":10000000,"draw_time":"2026-12-22T18:30:00+00:00","draw_id":1}', encoding="utf-8")
+    out = build_site.build(tmp_path / "site", build_site.ROOT / "app" / "seed" / "draws.json", "1.0.0", nxt)
+    assert json.loads((out / "data" / "next.json").read_text(encoding="utf-8"))["jackpot"] == 10000000
+    assert "data/next.json" in (out / "sw.js").read_text(encoding="utf-8")                  # network first, like draws.json
+    plain = build_site.build(tmp_path / "site2", build_site.ROOT / "app" / "seed" / "draws.json", "1.0.0")
+    assert not (plain / "data" / "next.json").exists()

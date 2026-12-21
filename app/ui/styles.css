@@ -227,6 +227,8 @@ select option { color: #0f172a; }
 /* next draw + countdown */
 .next-box { margin-bottom: 1.1rem; text-align: center; }
 .next-title { font-size: 1.15rem; color: var(--muted); font-weight: 600; } .next-title b { color: var(--text); font-size: 1.3rem; margin-left: .3rem; }
+.jackpot-line { margin-top: 1rem; font-size: 1.1rem; color: var(--muted); font-weight: 600; } .jackpot-line:empty { display: none; }
+.jp-amount { margin-left: .5rem; font-size: 1.9rem; font-weight: 900; color: var(--gold2, #fbbf24); }
 .countdown { display: flex; justify-content: center; align-items: flex-start; gap: .7rem; margin-top: .7rem; }
 .countdown i { font-style: normal; font-size: 2.6rem; font-weight: 800; line-height: 1; opacity: .5; }
 .cd-cell { min-width: 6.5rem; padding: .5rem .9rem; border-radius: 1rem; background: linear-gradient(135deg, rgba(124,92,255,.3), rgba(34,211,238,.2)); border: 1px solid var(--card-b); }

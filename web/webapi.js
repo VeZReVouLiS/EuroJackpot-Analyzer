@@ -144,6 +144,25 @@ export async function createApi() {
     err.errors = errors;
     throw err;
   }
+  /* the jackpot of the next draw: a small file published with the web app (the draws API cannot be called from a browser) */
+  let nextCache = [0, null];
+  async function fetchNext() {
+    if (Date.now() - nextCache[0] < 600000) return nextCache[1];
+    const urls = [], here = new URL("data/next.json", location.href).href;
+    if (isNative() || (!here.startsWith(PAGES) && !/^(localhost|127\.|\[::1\])/.test(location.hostname))) urls.push(PAGES + "data/next.json");
+    urls.push(here);
+    let found = nextCache[1];
+    for (const url of urls) {
+      try {
+        const r = await fetch(url, { cache: "no-cache" });
+        if (!r.ok) continue;
+        const j = await r.json();
+        if (j && Number(j.jackpot) > 0 && j.draw_time) { found = { jackpot: Number(j.jackpot), draw_time: j.draw_time, draw_id: j.draw_id || null }; break; }
+      } catch (e) { /* offline: keep the last value */ }
+    }
+    nextCache = [Date.now(), found];
+    return found;
+  }
   function mergeDraws(list) {
     let added = 0;
     for (const r of list) {
@@ -313,6 +332,7 @@ export async function createApi() {
       const cols = cleanColumns(columns), s = settings();
       return core.analyze(cols, draws, core.computeStats(draws), effectivePrice(s), s.country || "");
     },
+    async get_next_jackpot() { return fetchNext(); },
     async get_next_draws(n = 4) { return core.nextDrawDates(new Date(), Number(n)); },
     async set_ticket_played(id, played) { const all = tickets(); const t = all.find((x) => x.id === Number(id)); if (t) { t.played = !!played; t.updated_at = nowUtc(); await saveTickets(all); } return t || null; },
     async set_ticket_target(id, target) {

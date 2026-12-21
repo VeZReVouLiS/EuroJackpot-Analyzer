@@ -201,6 +201,7 @@
   "next.h": "tuntia",
   "next.m": "minuuttia",
   "next.s": "sekuntia",
+  "next.jackpot": "Jackpot",
   "detail.class": "Luokka",
   "detail.match": "Osumat",
   "detail.winners": "Voittajat",

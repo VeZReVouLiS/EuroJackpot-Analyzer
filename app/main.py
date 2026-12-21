@@ -44,7 +44,11 @@ def _run_native(api: Api) -> None:
     storage = data_dir() / "webview"
     storage.mkdir(exist_ok=True)
     extra = {"icon": str(resource_dir() / "ui" / "icon.ico")} if sys.platform == "win32" else {}
-    webview.start(storage_path=str(storage), private_mode=False, debug="--debug" in sys.argv, **extra)
+    # macOS: the default (persistent) WKWebView store keeps the old app.js / styles.css of the previous version (same file path,
+    # so after an update the new buttons were missing). Nothing in the UI needs persistent web storage (settings live in the
+    # database), so the Mac app uses a non-persistent store and always loads the files of the installed version.
+    private = sys.platform == "darwin"
+    webview.start(storage_path=str(storage), private_mode=private, debug="--debug" in sys.argv, **extra)
 
 
 def _find_browser() -> str | None:

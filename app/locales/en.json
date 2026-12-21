@@ -201,6 +201,7 @@
   "next.h": "hours",
   "next.m": "minutes",
   "next.s": "seconds",
+  "next.jackpot": "Jackpot",
   "detail.class": "Class",
   "detail.match": "Match",
   "detail.winners": "Winners",
