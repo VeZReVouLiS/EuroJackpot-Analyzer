@@ -24,11 +24,11 @@ jobs:
   mac:
     strategy:
       fail-fast: false
-      # Push to main = smoke test only, on the Intel runner. The Apple Silicon runners (macos-latest = macOS 26)
-      # are often so busy that a job waits 15 minutes in the queue and is cancelled, which fails the run.
-      # Releases and manual runs still build both, so every release gets both zips.
+      # Push to main = smoke test only, on the Intel runner. Releases and manual runs build both, so every release gets both zips.
+      # Apple Silicon uses macos-15, not macos-latest: macos-latest became macOS 26 and its runners were often so busy that
+      # the job waited 15 minutes in the queue and was cancelled (v1.11.0 / v1.11.1).
       matrix:
-        include: ${{ fromJSON(github.event_name == 'push' && '[{"os":"macos-15-intel","arch":"intel"}]' || '[{"os":"macos-latest","arch":"arm64"},{"os":"macos-15-intel","arch":"intel"}]') }}
+        include: ${{ fromJSON(github.event_name == 'push' && '[{"os":"macos-15-intel","arch":"intel"}]' || '[{"os":"macos-15","arch":"arm64"},{"os":"macos-15-intel","arch":"intel"}]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
