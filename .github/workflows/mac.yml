@@ -30,8 +30,8 @@ jobs:
           - { os: macos-15-intel, arch: intel }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install
@@ -45,7 +45,7 @@ jobs:
           if [ -n "$GOOGLE_SECRET" ]; then echo "SECRET = \"$GOOGLE_SECRET\"" > app/_google_secret.py; fi
       - name: Build, sign (ad-hoc) and self-test the app
         run: sh build/build_mac.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: EuroJackpotApp-mac-${{ matrix.arch }}
           path: |
