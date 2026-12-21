@@ -3,7 +3,7 @@ name: macOS build
 # Builds the macOS app (Apple Silicon + Intel), tests it and attaches the zips to a GitHub release.
 #  - a release is published  -> the zips are added to that release
 #  - manual run with a tag    -> the zips are added to that existing release
-#  - push to main             -> build + tests only (artifacts, nothing published)
+#  - push to main             -> build + tests only, Intel runner only (artifacts, nothing published)
 on:
   release:
     types: [published]
@@ -24,10 +24,11 @@ jobs:
   mac:
     strategy:
       fail-fast: false
+      # Push to main = smoke test only, on the Intel runner. The Apple Silicon runners (macos-latest = macOS 26)
+      # are often so busy that a job waits 15 minutes in the queue and is cancelled, which fails the run.
+      # Releases and manual runs still build both, so every release gets both zips.
       matrix:
-        include:
-          - { os: macos-latest, arch: arm64 }
-          - { os: macos-15-intel, arch: intel }
+        include: ${{ fromJSON(github.event_name == 'push' && '[{"os":"macos-15-intel","arch":"intel"}]' || '[{"os":"macos-latest","arch":"arm64"},{"os":"macos-15-intel","arch":"intel"}]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
