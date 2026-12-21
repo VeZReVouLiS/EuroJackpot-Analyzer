@@ -201,6 +201,7 @@
   "next.h": "godzin",
   "next.m": "minut",
   "next.s": "sekund",
+  "next.jackpot": "Kumulacja",
   "detail.class": "Stopień",
   "detail.match": "Trafienia",
   "detail.winners": "Zwycięzcy",

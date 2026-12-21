@@ -6,7 +6,7 @@ An app for **Windows** (portable), **Mac**, **iPhone / iPad** and **Android** th
 - downloads the complete EuroJackpot history (since 23 March 2012) and keeps it up to date by itself,
 - shows statistics with charts (frequency, overdue numbers, odd/even, sum, pairs),
 - shows the winners and prizes of every draw **the way they are presented in your country** (Greece or Germany) and where the top prizes were won,
-- shows the **next draw with a countdown**,
+- shows the **next draw with a countdown and the Jackpot amount**,
 - builds tickets of 1-12 columns (price per column set per country, editable) with 7 algorithms or an automatic choice,
 - **keeps a history of your tickets and checks them automatically as soon as the draw is out**, with the prize amount and your overall result,
 - lets you build **your own ticket** and **analyses** it (odds, expected cost and prize, a check against the whole history),
@@ -62,7 +62,7 @@ The start screen shows the latest draw and the statistics of all draws.
 > The Euro numbers pool changed over time (1-8, 1-10 from 10/2014, 1-12 from 3/2022). The statistics only count draws in which the number existed.
 
 ### 4. Draws and details
-In the **Draws** menu you first see the **“Next draw”** box with the date and time (in your country's time) and a **countdown** `DD : HH : MM : SS` (days, hours, minutes, seconds). Below it are the latest 100 draws:
+In the **Draws** menu you first see the **“Next draw”** box with the date and time (in your country's time) and a **countdown** `DD : HH : MM : SS` (days, hours, minutes, seconds) and the **Jackpot amount** at stake. Below it are the latest 100 draws:
 
 ![Latest draws](docs/images/06-draws-en.png)
 

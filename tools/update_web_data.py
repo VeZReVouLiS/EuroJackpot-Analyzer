@@ -15,15 +15,32 @@ from pathlib import Path
 
 from app import exporter, updater
 from app.db import Database
-from app.sources import importer
+from app.sources import allwyn, importer
 
 SEED = Path(__file__).resolve().parent.parent / "app" / "seed" / "draws.json"
+
+
+def write_next(path: Path) -> None:
+    """The jackpot of the next draw for the web / Android app (they cannot call the Allwyn API from a browser)."""
+    try:
+        nxt = allwyn.next_draw()
+    except Exception as e:  # noqa: BLE001
+        print(f"WARNING: no jackpot ({type(e).__name__}: {e})", file=sys.stderr)
+        return
+    if nxt:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(nxt, separators=(",", ":")), encoding="utf-8")
+        print(f"wrote {path}: jackpot {nxt['jackpot']:,.0f} for {nxt['draw_time']}")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    out = Path(ap.parse_args().out)
+    ap.add_argument("--next", default=None, help="also write the jackpot of the next draw (next.json)")
+    args = ap.parse_args()
+    out = Path(args.out)
+    if args.next:
+        write_next(Path(args.next))
     with tempfile.TemporaryDirectory() as tmp:
         db = Database(Path(tmp) / "web.db")
         db.upsert_draws(importer.parse_text(SEED.read_text(encoding="utf-8"), SEED.name))

@@ -99,3 +99,22 @@ def merge_details(official: dict | None, allwyn: dict | None) -> dict | None:
         out[k] = allwyn.get(k)
     out["stake_all"] = out.get("stake_all") or allwyn.get("stake_all")
     return out
+
+
+def parse_next(active: dict | None) -> dict | None:
+    """The upcoming draw of the "active" part of the API: {"draw_id", "draw_time" (UTC ISO), "jackpot" (EUR, 5+2 class)}."""
+    if not active or "drawTime" not in active:
+        return None
+    jackpot = None
+    for p in active.get("prizeCategories") or []:
+        if p.get("id") == 1:
+            jackpot = float(p.get("jackpot") or 0) or None
+    if not jackpot:
+        return None
+    when = datetime.fromtimestamp(active["drawTime"] / 1000, tz=timezone.utc)
+    return {"draw_id": active.get("drawId"), "draw_time": when.isoformat(timespec="seconds"), "jackpot": jackpot}
+
+
+def next_draw() -> dict | None:
+    res = _get("last-result-and-active")
+    return parse_next(res.get("active")) if res else None

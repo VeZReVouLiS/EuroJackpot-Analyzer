@@ -81,3 +81,31 @@ def test_db_roundtrip(tmp_path):
     db.set_meta("k", "v")
     assert db.get_meta("k") == "v"
     db.close()
+
+
+ACTIVE = {"drawId": 292, "drawTime": 1797964200000, "status": "active", "prizeCategories": [
+    {"id": 1, "jackpot": 56000000.0}, {"id": 2, "jackpot": 0.0}]}
+
+
+def test_allwyn_next_draw_jackpot():
+    n = allwyn.parse_next(ACTIVE)
+    assert n == {"draw_id": 292, "draw_time": "2026-12-22T18:30:00+00:00", "jackpot": 56000000.0}
+    assert allwyn.parse_next(None) is None and allwyn.parse_next({}) is None
+    assert allwyn.parse_next({"drawTime": 1, "prizeCategories": [{"id": 1, "jackpot": 0}]}) is None      # no jackpot given
+
+
+def test_api_next_jackpot_is_cached_and_survives_a_failure(tmp_path, monkeypatch):
+    from app.api import Api
+    calls = []
+
+    def fake():
+        calls.append(1)
+        if len(calls) > 1:
+            raise ConnectionError("offline")
+        return {"draw_id": 1, "draw_time": "2026-12-22T18:30:00+00:00", "jackpot": 10e6}
+    monkeypatch.setattr(allwyn, "next_draw", fake)
+    api = Api(Database(tmp_path / "t.db"))
+    assert api.get_next_jackpot()["jackpot"] == 10e6
+    assert api.get_next_jackpot()["jackpot"] == 10e6 and len(calls) == 1             # cached
+    api._next = (0.0, api._next[1])                                                  # cache expired, the source is down
+    assert api.get_next_jackpot()["jackpot"] == 10e6 and len(calls) == 2             # the last known value stays

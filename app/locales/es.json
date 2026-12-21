@@ -201,6 +201,7 @@
   "next.h": "horas",
   "next.m": "minutos",
   "next.s": "segundos",
+  "next.jackpot": "Bote",
   "detail.class": "Categoría",
   "detail.match": "Aciertos",
   "detail.winners": "Acertantes",

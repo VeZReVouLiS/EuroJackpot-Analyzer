@@ -45,6 +45,7 @@ class Api:
         self._progress = _new_progress()
         self._app_progress = {"running": False, "done": 0, "total": 0, "error": None, "restart": False}
         self._release: dict | None = None
+        self._next: tuple[float, dict | None] = (0.0, None)      # (time fetched, next draw with its jackpot)
         self._lock = threading.Lock()
         self._settings_lock = threading.Lock()
         self._seed_info = self._load_seed()
@@ -356,6 +357,19 @@ class Api:
         s = self.get_settings()
         draws = self._db.all_draws(with_details=True)
         return analysis.analyze(cols, draws, stats.compute(draws), countries.effective_price(s), s.get("country") or "")
+
+    def get_next_jackpot(self) -> dict | None:
+        """The jackpot of the next draw ({"jackpot": EUR, "draw_time": UTC ISO, "draw_id"}) from Allwyn; None when it is not
+        known (offline, source down). Cached for 10 minutes, the old value is kept while the source is unreachable."""
+        fetched, cached = self._next
+        if time.time() - fetched < 600:
+            return cached
+        try:
+            cached = allwyn.next_draw()
+        except Exception:                       # noqa: BLE001 - a missing jackpot must never break the screen
+            pass
+        self._next = (time.time(), cached)
+        return cached
 
     def get_next_draws(self, n: int = 4) -> list:
         return [d.isoformat() for d in rules.next_draw_dates(datetime.now(), int(n))]

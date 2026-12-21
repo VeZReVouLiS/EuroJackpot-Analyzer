@@ -49,9 +49,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Newest draws
-        run: python -m tools.update_web_data --out build-data/draws.json
+        run: python -m tools.update_web_data --out build-data/draws.json --next build-data/next.json
       - name: Build the site
-        run: python -m tools.build_site --out site --data build-data/draws.json
+        run: python -m tools.build_site --out site --data build-data/draws.json --next build-data/next.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
